@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>AutoSub Typo Studio</title>
-  <script type="module" crossorigin src="./assets/index-DiAr5L7N.js"></script>
+  <script type="module" crossorigin src="./assets/index-CUcuxXSe.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DkIUDN8b.css">
 </head>
 <body>
@@ -22,10 +22,12 @@
     <span id="save-status" class="muted small"></span>
     <span class="spacer"></span>
     <button id="btn-open" type="button" class="ghost">Mở video</button>
+    <button id="btn-attach" type="button" class="primary" hidden>Thêm video</button>
     <button id="btn-listen" type="button" class="ghost" disabled>Nghe &amp; nhận dạng</button>
     <button id="btn-full" type="button" class="ghost">⛶</button>
     <button id="btn-export" type="button" class="primary" disabled>Xuất MP4</button>
-    <input id="file-video" type="file" accept="video/*" hidden />
+    <input id="file-video" type="file" accept="video/*,audio/*" hidden />
+    <input id="file-attach" type="file" accept="video/*" hidden />
     <input id="file-bg" type="file" accept="image/*" hidden />
     <input id="file-font" type="file" accept=".ttf,.otf,font/ttf,font/otf" multiple hidden />
   </header>
@@ -41,7 +43,7 @@
           <img src="logo.png" alt="" />
           <h1>AutoSub Typo Studio</h1>
           <p>Phụ đề typography tự động · chạy trên iPhone, không gửi video lên mạng</p>
-          <button id="btn-open-3" type="button" class="primary">Chọn video</button>
+          <button id="btn-open-3" type="button" class="primary">Chọn video hoặc file giọng nói</button>
           <div id="empty-recent" class="projects compact"></div>
         </div>
       </div>
@@ -118,6 +120,6 @@
       </div>
     </form>
   </dialog>
-
+
 </body>
 </html>
