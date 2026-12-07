@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>AutoSub Typo Studio</title>
-  <script type="module" crossorigin src="./assets/index-WrnEeHf0.js"></script>
+  <script type="module" crossorigin src="./assets/index-BUwudfJs.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CBP7Icts.css">
 </head>
 <body>
@@ -93,6 +93,12 @@
     <form method="dialog">
       <h2>Nghe &amp; nhận dạng</h2>
       <label>Chế độ <select id="asr-profile"></select></label>
+      <label>Chạy bằng
+        <select id="asr-device">
+          <option value="webgpu">GPU iPhone (nhanh)</option>
+          <option value="wasm">CPU (chậm, ít lỗi hơn)</option>
+        </select>
+      </label>
       <label>Ngôn ngữ
         <select id="asr-lang">
           <option value="auto">Tự nhận</option>
@@ -110,6 +116,6 @@
     </form>
   </dialog>
 
-  <div class="rotate"><div>↻</div><p>Xoay ngang iPhone để dùng AutoSub Typo Studio</p></div>
+  <div class="rotate"><div>↻</div><p>Xoay ngang iPhone để dùng AutoSub Typo Studio</p></div>
 </body>
 </html>
