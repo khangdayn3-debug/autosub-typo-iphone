@@ -1,7 +1,7 @@
 // Offline app shell (network first, cache when offline) + cross-origin isolation.
 // GitHub Pages cannot send COOP/COEP headers; without them Safari disables
 // SharedArrayBuffer and Whisper on CPU runs on a single core. We add them here.
-const CACHE = 'autosub-app-v2';
+const CACHE = 'autosub-app-v3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
