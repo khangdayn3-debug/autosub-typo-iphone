@@ -1,8 +1,19 @@
-// Offline app shell: network first, cached copy when offline. Whisper models are
-// cached separately by transformers.js (Cache Storage "transformers-cache").
-const CACHE = 'autosub-app-v1';
+// Offline app shell (network first, cache when offline) + cross-origin isolation.
+// GitHub Pages cannot send COOP/COEP headers; without them Safari disables
+// SharedArrayBuffer and Whisper on CPU runs on a single core. We add them here.
+const CACHE = 'autosub-app-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+
+function isolate(res) {
+  if (!res || res.status === 0) return res;
+  const headers = new Headers(res.headers);
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
@@ -11,9 +22,9 @@ self.addEventListener('fetch', e => {
     try {
       const res = await fetch(req);
       if (res.ok) cache.put(req, res.clone());
-      return res;
+      return isolate(res);
     } catch {
-      return (await cache.match(req, { ignoreSearch: true })) || Response.error();
+      return isolate(await cache.match(req, { ignoreSearch: true })) || Response.error();
     }
   })());
 });
