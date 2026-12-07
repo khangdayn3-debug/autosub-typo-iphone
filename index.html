@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>AutoSub Typo Studio</title>
-  <script type="module" crossorigin src="./assets/index-tu6DartP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Ip_89q-P.css">
+  <script type="module" crossorigin src="./assets/index-D4KJFvSe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BF3dY9jH.css">
 </head>
 <body>
   <header class="top">
@@ -23,32 +23,13 @@
     <span class="spacer"></span>
     <button id="btn-open" type="button" class="ghost">Mở video</button>
     <button id="btn-listen" type="button" class="ghost" disabled>Nghe &amp; nhận dạng</button>
+    <button id="btn-full" type="button" class="ghost">⛶</button>
     <button id="btn-export" type="button" class="primary" disabled>Xuất MP4</button>
     <input id="file-video" type="file" accept="video/*" hidden />
     <input id="file-font" type="file" accept=".ttf,.otf,font/ttf,font/otf" multiple hidden />
   </header>
 
   <main class="work">
-    <aside class="panel left">
-      <nav class="tabs" data-for="left">
-        <button data-tab="groups" class="on">Cụm chữ</button>
-        <button data-tab="text">Lời</button>
-        <button data-tab="projects">Dự án</button>
-      </nav>
-      <section data-pane="groups" class="pane">
-        <div id="groups" class="groups"></div>
-      </section>
-      <section data-pane="text" class="pane" hidden>
-        <p class="hint">Sửa lời, mỗi dòng là một cụm (tối đa 5 từ). Mốc thời gian được giữ cho từ không đổi.</p>
-        <textarea id="transcript" spellcheck="false" autocapitalize="off"></textarea>
-        <button id="btn-apply-text" type="button" class="primary wide">Áp dụng lời đã sửa</button>
-      </section>
-      <section data-pane="projects" class="pane" hidden>
-        <button id="btn-open-2" type="button" class="primary wide">Mở video mới</button>
-        <div id="projects" class="projects"></div>
-      </section>
-    </aside>
-
     <section class="stage-wrap">
       <div id="stage-area" class="stage-area">
         <div id="stage" class="stage" hidden>
@@ -71,6 +52,26 @@
       </div>
     </section>
 
+    <aside class="panel left">
+      <nav class="tabs" data-for="left">
+        <button data-tab="groups" class="on">Cụm chữ</button>
+        <button data-tab="text">Lời</button>
+        <button data-tab="projects">Dự án</button>
+      </nav>
+      <section data-pane="groups" class="pane">
+        <div id="groups" class="groups"></div>
+      </section>
+      <section data-pane="text" class="pane" hidden>
+        <p class="hint">Sửa lời, mỗi dòng là một cụm (tối đa 5 từ). Mốc thời gian được giữ cho từ không đổi.</p>
+        <textarea id="transcript" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="btn-apply-text" type="button" class="primary wide">Áp dụng lời đã sửa</button>
+      </section>
+      <section data-pane="projects" class="pane" hidden>
+        <button id="btn-open-2" type="button" class="primary wide">Mở video mới</button>
+        <div id="projects" class="projects"></div>
+      </section>
+    </aside>
+
     <aside class="panel right">
       <nav class="tabs" data-for="right">
         <button data-tab="word" class="on">Chữ</button>
@@ -85,9 +86,14 @@
     </aside>
   </main>
 
-  <footer class="timeline">
-    <div id="track" class="track"><div id="lanes" class="lanes"><div id="playhead" class="playhead"></div></div></div>
-  </footer>
+
+  <dialog id="full-dialog" class="sheet">
+    <form method="dialog">
+      <h2>Toàn màn hình</h2>
+      <p class="hint">Safari trên iPhone không cho phép web tự ẩn thanh địa chỉ. Cách che hoàn toàn: bấm nút Chia sẻ → <b>Thêm vào Màn hình chính</b>, rồi mở app từ biểu tượng đó (sẽ không còn thanh địa chỉ).</p>
+      <button class="primary">Đã hiểu</button>
+    </form>
+  </dialog>
 
   <dialog id="listen-dialog" class="sheet">
     <form method="dialog">
