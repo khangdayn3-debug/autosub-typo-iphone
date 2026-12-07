@@ -1,0 +1,13 @@
+{
+  "name": "AutoSub Typo Studio",
+  "short_name": "AutoSub Typo",
+  "description": "Phụ đề typography tự động, chạy trên iPhone",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#111720",
+  "theme_color": "#111720",
+  "lang": "vi",
+  "icons": [{ "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

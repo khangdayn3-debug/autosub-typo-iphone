@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AutoSub Typo" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>AutoSub Typo Studio</title>
+  <script type="module" crossorigin src="./assets/index-WrnEeHf0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CBP7Icts.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.png" alt="" class="logo" />
+    <button id="project-name" class="name" type="button" title="Đổi tên dự án">AutoSub Typo</button>
+    <span id="save-status" class="muted small"></span>
+    <span class="spacer"></span>
+    <button id="btn-open" type="button" class="ghost">Mở video</button>
+    <button id="btn-listen" type="button" class="ghost" disabled>Nghe &amp; nhận dạng</button>
+    <button id="btn-export" type="button" class="primary" disabled>Xuất MP4</button>
+    <input id="file-video" type="file" accept="video/*" hidden />
+    <input id="file-font" type="file" accept=".ttf,.otf,font/ttf,font/otf" multiple hidden />
+  </header>
+
+  <main class="work">
+    <aside class="panel left">
+      <nav class="tabs" data-for="left">
+        <button data-tab="groups" class="on">Cụm chữ</button>
+        <button data-tab="text">Lời</button>
+        <button data-tab="projects">Dự án</button>
+      </nav>
+      <section data-pane="groups" class="pane">
+        <div id="groups" class="groups"></div>
+      </section>
+      <section data-pane="text" class="pane" hidden>
+        <p class="hint">Sửa lời, mỗi dòng là một cụm (tối đa 5 từ). Mốc thời gian được giữ cho từ không đổi.</p>
+        <textarea id="transcript" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="btn-apply-text" type="button" class="primary wide">Áp dụng lời đã sửa</button>
+      </section>
+      <section data-pane="projects" class="pane" hidden>
+        <button id="btn-open-2" type="button" class="primary wide">Mở video mới</button>
+        <div id="projects" class="projects"></div>
+      </section>
+    </aside>
+
+    <section class="stage-wrap">
+      <div id="stage-area" class="stage-area">
+        <div id="stage" class="stage" hidden>
+          <video id="video" playsinline preload="auto"></video>
+          <canvas id="paint"></canvas>
+        </div>
+        <div id="empty" class="empty">
+          <img src="logo.png" alt="" />
+          <h1>AutoSub Typo Studio</h1>
+          <p>Phụ đề typography tự động · chạy trên iPhone, không gửi video lên mạng</p>
+          <button id="btn-open-3" type="button" class="primary">Chọn video</button>
+          <div id="empty-recent" class="projects compact"></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="btn-play" type="button" class="icon" aria-label="Phát">▶</button>
+        <span id="time" class="time">0:00.0</span>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Thời điểm" />
+        <span id="stage-hint" class="muted small"></span>
+      </div>
+    </section>
+
+    <aside class="panel right">
+      <nav class="tabs" data-for="right">
+        <button data-tab="word" class="on">Chữ</button>
+        <button data-tab="group">Cụm</button>
+        <button data-tab="global">Chung</button>
+        <button data-tab="export">Xuất</button>
+      </nav>
+      <section data-pane="word" class="pane" id="pane-word"></section>
+      <section data-pane="group" class="pane" id="pane-group" hidden></section>
+      <section data-pane="global" class="pane" id="pane-global" hidden></section>
+      <section data-pane="export" class="pane" id="pane-export" hidden></section>
+    </aside>
+  </main>
+
+  <footer class="timeline">
+    <div id="track" class="track"><div id="lanes" class="lanes"><div id="playhead" class="playhead"></div></div></div>
+  </footer>
+
+  <dialog id="listen-dialog" class="sheet">
+    <form method="dialog">
+      <h2>Nghe &amp; nhận dạng</h2>
+      <label>Chế độ <select id="asr-profile"></select></label>
+      <label>Ngôn ngữ
+        <select id="asr-lang">
+          <option value="auto">Tự nhận</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <p class="hint">Model tải một lần (cần Wi-Fi), sau đó chạy offline bằng GPU của iPhone. Lời đã sửa sẽ bị thay bằng bản nhận dạng mới.</p>
+      <div class="progress" hidden><div id="asr-bar" class="bar"></div></div>
+      <p id="asr-status" class="status" role="status"></p>
+      <div class="row">
+        <button value="cancel" id="asr-close" class="ghost">Đóng</button>
+        <button id="asr-start" type="button" class="primary">Bắt đầu nghe</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="rotate"><div>↻</div><p>Xoay ngang iPhone để dùng AutoSub Typo Studio</p></div>
+</body>
+</html>
