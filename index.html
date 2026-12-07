@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>AutoSub Typo Studio</title>
-  <script type="module" crossorigin src="./assets/index-CQjL1PS6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-hGfbSiYa.css">
+  <script type="module" crossorigin src="./assets/index-DMVGS2i0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D6fjIGVT.css">
 </head>
 <body>
   <header class="top">
@@ -26,6 +26,7 @@
     <button id="btn-full" type="button" class="ghost">⛶</button>
     <button id="btn-export" type="button" class="primary" disabled>Xuất MP4</button>
     <input id="file-video" type="file" accept="video/*" hidden />
+    <input id="file-bg" type="file" accept="image/*" hidden />
     <input id="file-font" type="file" accept=".ttf,.otf,font/ttf,font/otf" multiple hidden />
   </header>
 
@@ -77,11 +78,13 @@
         <button data-tab="word" class="on">Chữ</button>
         <button data-tab="group">Cụm</button>
         <button data-tab="global">Chung</button>
+        <button data-tab="layout">Bố cục</button>
         <button data-tab="export">Xuất</button>
       </nav>
       <section data-pane="word" class="pane" id="pane-word"></section>
       <section data-pane="group" class="pane" id="pane-group" hidden></section>
       <section data-pane="global" class="pane" id="pane-global" hidden></section>
+      <section data-pane="layout" class="pane" id="pane-layout" hidden></section>
       <section data-pane="export" class="pane" id="pane-export" hidden></section>
     </aside>
   </main>
@@ -116,6 +119,6 @@
     </form>
   </dialog>
 
-  <div class="rotate"><div>↻</div><p>Xoay ngang iPhone để dùng AutoSub Typo Studio</p></div>
+  <div class="rotate"><div>↻</div><p>Xoay ngang iPhone để dùng AutoSub Typo Studio</p></div>
 </body>
 </html>
