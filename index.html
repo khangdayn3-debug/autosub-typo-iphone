@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>AutoSub Typo Studio</title>
-  <script type="module" crossorigin src="./assets/index-Cks6tsJ3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CO8m1I93.css">
+  <script type="module" crossorigin src="./assets/index-B6XpKWgZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-m8gnm-.css">
 </head>
 <body>
   <header class="top">
@@ -106,7 +106,9 @@
     <form method="dialog" onsubmit="return false">
       <h2>Cắt giọng nói</h2>
       <p class="hint">Chạm vào sóng âm để chọn vị trí. Đặt điểm đầu và điểm cuối rồi bấm “Cắt bỏ đoạn”. Khi phát thử, các đoạn đã cắt sẽ được bỏ qua. Duyệt xong mới bắt đầu tạo caption.</p>
-      <canvas id="trim-wave" class="wave"></canvas>
+      <div class="row zoom"><span class="muted small">Thu phóng</span>
+        <button id="trim-zoom-out" type="button">−</button><span id="trim-zoom-label" class="time"></span><button id="trim-zoom-in" type="button">+</button><button id="trim-zoom-fit" type="button" class="ghost">Vừa khung</button></div>
+      <div id="trim-scroll" class="wave-scroll"><canvas id="trim-wave" class="wave"></canvas></div>
       <div class="row"><span id="trim-time" class="time"></span>
         <button id="trim-back" type="button">−0,1s</button><button id="trim-play" type="button">▶</button><button id="trim-fwd" type="button">+0,1s</button></div>
       <div class="row">
