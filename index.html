@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>AutoSub Typo Studio</title>
-  <script type="module" crossorigin src="./assets/index-CUcuxXSe.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DkIUDN8b.css">
+  <script type="module" crossorigin src="./assets/index-CD8dHf-C.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DTHqE0Td.css">
 </head>
 <body>
   <header class="top">
@@ -22,6 +22,7 @@
     <span id="save-status" class="muted small"></span>
     <span class="spacer"></span>
     <button id="btn-open" type="button" class="ghost">Mở video</button>
+    <button id="btn-trim" type="button" class="ghost" hidden>Cắt giọng</button>
     <button id="btn-attach" type="button" class="primary" hidden>Thêm video</button>
     <button id="btn-listen" type="button" class="ghost" disabled>Nghe &amp; nhận dạng</button>
     <button id="btn-full" type="button" class="ghost">⛶</button>
@@ -100,6 +101,25 @@
     </form>
   </dialog>
 
+  <dialog id="trim-dialog" class="sheet wide">
+    <form method="dialog" onsubmit="return false">
+      <h2>Cắt giọng nói</h2>
+      <p class="hint">Chạm vào sóng âm để chọn vị trí. Đặt điểm đầu và điểm cuối rồi bấm “Cắt bỏ đoạn”. Khi phát thử, các đoạn đã cắt sẽ được bỏ qua. Duyệt xong mới bắt đầu tạo caption.</p>
+      <canvas id="trim-wave" class="wave"></canvas>
+      <div class="row"><span id="trim-time" class="time"></span>
+        <button id="trim-back" type="button">−0,1s</button><button id="trim-play" type="button">▶</button><button id="trim-fwd" type="button">+0,1s</button></div>
+      <div class="row">
+        <button id="trim-a" type="button">⟦ Đặt đầu</button><button id="trim-b" type="button">Đặt cuối ⟧</button>
+        <button id="trim-cut" type="button" class="primary" disabled>Cắt bỏ đoạn</button></div>
+      <div id="trim-cuts" class="trim-cuts"></div>
+      <p id="trim-status" class="status"></p>
+      <div class="row">
+        <button id="trim-reset" type="button" class="ghost">Hoàn tác hết</button>
+        <button id="trim-skip" type="button">Bỏ qua, giữ nguyên</button>
+        <button id="trim-apply" type="button" class="primary">Duyệt &amp; tạo caption</button></div>
+    </form>
+  </dialog>
+
   <dialog id="listen-dialog" class="sheet">
     <form method="dialog">
       <h2>Nghe &amp; nhận dạng</h2>
@@ -120,6 +140,6 @@
       </div>
     </form>
   </dialog>
-
+
 </body>
 </html>
